@@ -1,0 +1,57 @@
+{
+    "name": "lapis/map",
+    "description": "Maps for Lapis CMS: a map block for OpenStreetMap, Google Maps and Mapbox, with links to Apple and Google Maps",
+    "type": "library",
+    "keywords": [
+        "lapis",
+        "lapis-plugin",
+        "map",
+        "openstreetmap",
+        "google maps",
+        "mapbox",
+        "cms"
+    ],
+    "homepage": "https://lapis-cms.dev",
+    "license": "MIT",
+    "support": {
+        "issues": "https://github.com/lapis-cms/map-plugin/issues",
+        "source": "https://github.com/lapis-cms/map-plugin",
+        "docs": "https://lapis-cms.dev/docs/plugins"
+    },
+    "require": {
+        "php": "^8.5",
+        "lapis/cms": "^1.0"
+    },
+    "require-dev": {
+        "pestphp/pest": "^5.3",
+        "carthage-software/mago": "^1.62"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lapis\\Map\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Lapis\\Map\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "format": "mago fmt",
+        "lint": "mago lint",
+        "analyze": "mago analyze",
+        "check": [
+            "mago fmt --check",
+            "@lint",
+            "@analyze",
+            "@test"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable"
+}
