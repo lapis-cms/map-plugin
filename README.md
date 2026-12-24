@@ -24,6 +24,20 @@ When a map cannot be drawn (OpenStreetMap without coordinates, Mapbox without a 
 
 The coordinates are latitude and longitude, `47.4979, 19.0402`: right-click the place in Google Maps or OpenStreetMap to copy them. The plugin does not look addresses up itself.
 
+## Content-Security-Policy
+
+A map is an iframe of another site, and the policy of a new Lapis site allows none. Without this step the browser shows an empty box. Add the map you use to `frame-src` in `pages/_middleware.php`, next to `default-src 'self'`:
+
+```
+frame-src 'self' https://www.openstreetmap.org https://maps.google.com https://www.google.com;
+```
+
+Mapbox is a picture, so it goes to `img-src`:
+
+```
+img-src 'self' data: blob: https://api.mapbox.com;
+```
+
 ## Cookies
 
 Google Maps sets cookies. With [lapis/cookie-consent](https://github.com/lapis-cms/cookie-consent-plugin) installed, a Google map waits for consent: a short text and an Accept button show in its place. List Google Maps among the site's services there, so the cookie list tells visitors about it. OpenStreetMap and Mapbox load without waiting.
