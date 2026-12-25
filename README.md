@@ -1,6 +1,6 @@
 # Lapis map
 
-Maps for [Lapis CMS](https://lapis-cms.dev): a `map` block that editors fill in on the page, with OpenStreetMap, Google Maps or Mapbox, and links to open the place in Google Maps, Apple Maps and OpenStreetMap.
+Add a `map` block to a [Lapis CMS](https://lapis-cms.dev) page. Editors can choose OpenStreetMap, Google Maps or Mapbox. Visitors can open the location in Google Maps, Apple Maps or OpenStreetMap.
 
 ```bash
 composer require lapis/map
@@ -16,9 +16,9 @@ Clicking the block opens its fields: the address, the coordinates, the zoom and 
 
 | Map | Needs | Embedded as |
 |---|---|---|
-| OpenStreetMap (default) | the coordinates | an iframe with a marker; no key, no cookies |
-| Google Maps | the address or the coordinates | an iframe; with `map_google_key` set (Settings → Map) through Google's Maps Embed API, without it the classic embed |
-| Mapbox | the coordinates and `map_mapbox_token` | a picture (Static Images API) with a pin; no script |
+| OpenStreetMap (default) | the coordinates | an iframe with a marker. No key or cookies required |
+| Google Maps | Address or coordinates | An iframe. Set `map_google_key` in **Settings → Map** to use the Maps Embed API. Without a key, the plugin uses the classic embed. |
+| Mapbox | the coordinates and `map_mapbox_token` | a picture (Static Images API) with a pin. No script required |
 
 When a map cannot be drawn (OpenStreetMap without coordinates, Mapbox without a token), the block shows OpenStreetMap if it has the coordinates, else only the address and the links. The links are always there, for directions on a phone.
 
@@ -48,8 +48,8 @@ A page with a map gets the plugin's styles in its `<head>`. Three ways to change
 
 1. **Variables**, anywhere in the site's CSS: `--lapis-map-aspect-ratio` (`16 / 9`), `--lapis-map-radius` (`.5rem`), `--lapis-map-border` (`0`), `--lapis-map-background` (shown while it loads), `--lapis-map-gap`.
 2. **Plain rules.** The styles sit in `@layer lapis-map` behind `:where()`, so any rule of the site wins: `.lapis-map-links { display: none; }`. The classes: `.lapis-map`, `.lapis-map-frame`, `.lapis-map-address`, `.lapis-map-links`.
-3. **Replace them.** The styles are the component `x-map-style`; a site's own `components/x-map-style.view.php` takes its place (an empty file: no styles from the plugin).
+3. **Replace the styles.** Create `components/x-map-style.view.php` to override `x-map-style`. Leave the file empty to remove the plugin styles.
 
 While an editor edits the page, a click on the map opens its fields instead of moving the map.
 
-The texts are under `map.*` (English and Hungarian included); a site changes them in its own `app/localization.<locale>.yml`.
+The plugin includes English and Hungarian translations. To change the wording, override `map.*` in `app/localization.<locale>.yml`.
